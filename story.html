@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Story | Under the Same Sky</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 88 88'%3E%3Ccircle cx='44' cy='44' r='40' fill='%23FAF8F5' stroke='%233B5943' stroke-width='4'/%3E%3Ccircle cx='56' cy='27' r='7' fill='%23E6B89C'/%3E%3Cpath d='M27 32 Q31 28 35 31 Q39 28 43 32' fill='none' stroke='%233B5943' stroke-width='2.5' stroke-linecap='round'/%3E%3Cpath d='M44 57 Q38 51 47 47' fill='none' stroke='%23D9825B' stroke-width='3' stroke-linecap='round'/%3E%3Cpath d='M20 55 Q32 51 44 57 L44 67 Q32 61 20 65 Z' fill='%23FFFFFF' stroke='%233B5943' stroke-width='2.5'/%3E%3Cpath d='M44 57 Q56 51 68 55 L68 65 Q56 61 44 67 Z' fill='%23FFFFFF' stroke='%233B5943' stroke-width='2.5'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <button type="button" id="night-mode-btn" class="night-toggle" aria-label="Toggle Night Reading Mode">
+      🌙 Night Mode
+    </button>
+
+    <h1>Under the Same Sky</h1>
+    <p>Walk stories, passing strangers, nature’s lessons, and everyday gratitude—in 2–5 minute reads.</p>
+
+    <nav class="main-nav">
+      <a href="index.html">Journal</a>
+      <a href="about.html">About</a>
+      <a href="share.html">Share Story</a>
+    </nav>
+    <hr>
+  </header>
+
+  <main class="reading-container">
+    <a href="index.html" class="back-link">← Back to all moments</a>
+
+    <article class="story-full">
+      <div id="story-visual" class="card-visual"></div>
+
+      <div class="card-meta">
+        <span id="story-theme" class="theme-tag"></span>
+        <span id="story-readtime" class="read-time"></span>
+      </div>
+
+      <h2 id="story-title">Loading story...</h2>
+      <div id="story-body"></div>
+
+      <div id="reflection-box" class="reflection-box">
+        <p><strong>What stayed with me:</strong> <span id="story-reflection"></span></p>
+        <p class="over-to-you"><em>Over to you: <span id="story-question"></span></em></p>
+      </div>
+
+      <div class="pause-bar">
+        <span class="pause-thanks" id="pause-thanks">Thanks for pausing today.</span>
+        <div class="pause-actions">
+          <button type="button" id="share-story-btn" class="share-link-btn">🔗 Share</button>
+          <button type="button" id="pause-btn" class="pause-btn">
+            🌿 Made me pause (<span id="pause-count">0</span>)
+          </button>
+        </div>
+      </div>
+    </article>
+
+    <section class="comments-section">
+      <h3>Reader Perspectives</h3>
+      <p class="kindness-note">
+        This is a quiet space for different perspectives. Share honestly, disagree kindly, and please keep real strangers anonymous.
+      </p>
+
+      <div id="comment-list"></div>
+
+      <!-- Reader Sign In / Sign Up to Comment -->
+      <div id="comment-auth-box" class="comment-auth-box">
+        <p class="auth-prompt">Sign in quickly to share your perspective:</p>
+        <div class="auth-tabs">
+          <button type="button" id="tab-signin" class="filter-btn active">Sign In</button>
+          <button type="button" id="tab-signup" class="filter-btn">New Reader? Create Account</button>
+        </div>
+        <form id="reader-auth-form">
+          <label for="reader-name" id="reader-name-label" style="display:none;">Your Name</label>
+          <input type="text" id="reader-name" placeholder="e.g., Maya" style="display:none;">
+
+          <label for="reader-email">Email</label>
+          <input type="email" id="reader-email" placeholder="you@example.com" required>
+
+          <label for="reader-password">Password (6+ characters)</label>
+          <input type="password" id="reader-password" placeholder="Password" minlength="6" required>
+
+          <button type="submit" id="reader-auth-btn">Sign In</button>
+        </form>
+        <p id="reader-auth-msg" class="status-msg"></p>
+      </div>
+
+      <!-- Shown once signed in -->
+      <div id="logged-in-comment-area" style="display:none;">
+        <div class="logged-in-bar">
+          <span id="logged-in-user-label"></span>
+          <button type="button" id="reader-logout-btn" class="share-link-btn">Sign Out</button>
+        </div>
+        <p id="restricted-notice" class="kindness-note" style="display:none; color:#9E4747;">
+          Commenting has been restricted for this account.
+        </p>
+        <form id="comment-form">
+          <label for="comment-text">How do you look at this?</label>
+          <textarea id="comment-text" rows="3" placeholder="Share what this moment made you think or feel..." required></textarea>
+          <button type="submit">Post Perspective</button>
+        </form>
+      </div>
+    </section>
+
+    <div id="next-story-box" class="next-story-box"></div>
+  </main>
+
+  <footer class="site-footer">
+    <p>Under the Same Sky • Written slowly for passing moments and shared perspectives • <a href="admin.html" class="owner-link">Owner</a></p>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
+  <script src="stories.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

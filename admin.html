@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Owner Dashboard | Under the Same Sky</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 88 88'%3E%3Ccircle cx='44' cy='44' r='40' fill='%23FAF8F5' stroke='%233B5943' stroke-width='4'/%3E%3Ccircle cx='56' cy='27' r='7' fill='%23E6B89C'/%3E%3Cpath d='M27 32 Q31 28 35 31 Q39 28 43 32' fill='none' stroke='%233B5943' stroke-width='2.5' stroke-linecap='round'/%3E%3Cpath d='M44 57 Q38 51 47 47' fill='none' stroke='%23D9825B' stroke-width='3' stroke-linecap='round'/%3E%3Cpath d='M20 55 Q32 51 44 57 L44 67 Q32 61 20 65 Z' fill='%23FFFFFF' stroke='%233B5943' stroke-width='2.5'/%3E%3Cpath d='M44 57 Q56 51 68 55 L68 65 Q56 61 44 67 Z' fill='%23FFFFFF' stroke='%233B5943' stroke-width='2.5'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <button type="button" id="night-mode-btn" class="night-toggle" aria-label="Toggle Night Reading Mode">
+      🌙 Night Mode
+    </button>
+    <h1>Under the Same Sky</h1>
+    <p>Private Owner Space — Review reader stories & manage community kindness.</p>
+    <nav class="main-nav">
+      <a href="index.html">Journal</a>
+      <a href="about.html">About</a>
+      <a href="share.html">Share Story</a>
+    </nav>
+    <hr>
+  </header>
+
+  <main class="reading-container">
+    <!-- Login / First-Time Setup Box -->
+    <section id="admin-auth-box" class="comments-section">
+      <h3>Owner Login</h3>
+      <p class="kindness-note">
+        First time opening this page? Click <strong>Create Account</strong> once using the exact personal email you put in your Supabase SQL script.
+      </p>
+
+      <div class="auth-tabs">
+        <button type="button" id="admin-tab-login" class="filter-btn active">Sign In</button>
+        <button type="button" id="admin-tab-signup" class="filter-btn">Create Account (First Time)</button>
+      </div>
+
+      <form id="admin-auth-form">
+        <label for="admin-name" id="admin-name-label" style="display:none;">Your Display Name</label>
+        <input type="text" id="admin-name" placeholder="e.g., Satvika" style="display:none;">
+
+        <label for="admin-email">Email</label>
+        <input type="email" id="admin-email" placeholder="your-personal-email@gmail.com" required>
+
+        <label for="admin-password">Password (6+ characters)</label>
+        <input type="password" id="admin-password" placeholder="Enter password" minlength="6" required>
+
+        <button type="submit" id="admin-auth-submit">Sign In</button>
+      </form>
+      <p id="admin-auth-msg" class="status-msg"></p>
+    </section>
+
+    <!-- Actual Private Admin Dashboard (Hidden unless logged in as Admin) -->
+    <div id="admin-dashboard" style="display:none;">
+      <div class="admin-topbar">
+        <span id="admin-welcome"></span>
+        <button type="button" id="admin-logout-btn" class="share-link-btn">Sign Out</button>
+      </div>
+
+      <section class="comments-section">
+        <h3>Pending Reader Stories</h3>
+        <p class="kindness-note">Only you can see these. Give each approved story a title and click Publish—confidential stories automatically publish as "Anonymous".</p>
+        <div id="pending-stories-list"></div>
+      </section>
+
+      <section class="comments-section">
+        <h3>Published Reader Stories</h3>
+        <div id="published-stories-list"></div>
+      </section>
+
+      <section class="comments-section">
+        <h3>Restricted Users</h3>
+        <div id="restricted-users-list"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <p>Under the Same Sky • Owner Dashboard</p>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
